@@ -1,0 +1,18 @@
+[
+  {
+    "label": "Hash-to-curve component",
+    "citation": "A. Faz-Hernandez, S. Scott, N. Sullivan, R. S. Wahby, C. A. Wood. Hashing to Elliptic Curves. RFC 9380, RFC Editor, 2023.",
+    "doi": "10.17487/RFC9380",
+    "catalogId": "CL18903",
+    "checkedUtc": "2026-12-21",
+    "note": "The mapping specification used by the group commitment component."
+  },
+  {
+    "label": "ristretto255 component",
+    "citation": "H. de Valence, J. Grigg, M. Hamburg, I. Lovecruft, G. Tankersley, F. Valsorda. The ristretto255 and decaf448 Groups. RFC 9496, RFC Editor, 2023.",
+    "doi": "10.17487/RFC9496",
+    "catalogId": "CL18998",
+    "checkedUtc": "2026-12-21",
+    "note": "The prime-order group encoding specification for the commitment component."
+  }
+]

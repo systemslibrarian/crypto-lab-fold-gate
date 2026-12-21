@@ -1,0 +1,45 @@
+{
+  "checkedUtc": "2026-12-21T14:48:42.682347+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "catalogId": "CL18903",
+      "catalogRowAtCheck": 43936,
+      "doi": "10.17487/RFC9380",
+      "crossrefDoi": "10.17487/rfc9380",
+      "title": "Hashing to Elliptic Curves",
+      "authors": [
+        "A. Faz-Hernandez",
+        "S. Scott",
+        "N. Sullivan",
+        "R. S. Wahby",
+        "C. A. Wood"
+      ],
+      "year": 2023,
+      "publisher": "RFC Editor",
+      "crossrefPages": null,
+      "officialSource": "https://www.rfc-editor.org/info/rfc9380",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC9380"
+    },
+    {
+      "catalogId": "CL18998",
+      "catalogRowAtCheck": 44031,
+      "doi": "10.17487/RFC9496",
+      "crossrefDoi": "10.17487/rfc9496",
+      "title": "The ristretto255 and decaf448 Groups",
+      "authors": [
+        "H. de Valence",
+        "J. Grigg",
+        "M. Hamburg",
+        "I. Lovecruft",
+        "G. Tankersley",
+        "F. Valsorda"
+      ],
+      "year": 2023,
+      "publisher": "RFC Editor",
+      "crossrefPages": null,
+      "officialSource": "https://www.rfc-editor.org/info/rfc9496",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC9496"
+    }
+  ]
+}

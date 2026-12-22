@@ -127,6 +127,7 @@ function template(): string {
           <p class="cl-hero-why-text">Folding lets recursive proof systems advance a virtual machine one step at a time while retaining one compact instance. The ordering of one transcript hash is what prevents the prover from choosing the correction after seeing the challenge.</p>
         </aside>
       </header>
+      <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
 
       <section class="intro" aria-labelledby="intro-title">
         <div>
@@ -402,9 +403,6 @@ function template(): string {
         </div>
       </section>
     </div>
-    <footer class="scripture-footer">
-      <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
-    </footer>
   `
 }
 

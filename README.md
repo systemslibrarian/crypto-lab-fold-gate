@@ -8,6 +8,8 @@ An inspectable browser lab for Nova's non-interactive folding scheme, relaxed R1
 
 Fold Gate shows why a random linear combination of two satisfying quadratic constraint systems is not generally satisfying, then computes the exact cross term that Nova's relaxed R1CS absorbs. It implements a two-row R1CS for $y = x^3 + 3$, Nova's NIFS cross term, SHA-512 Fiat-Shamir transcripts, and homomorphic Pedersen vector commitments over ristretto255 using generators derived by RFC 9380 hash-to-group.
 
+A Python Challenge at the end of the page lets students write the "r first" forgery themselves: the broken verifier reveals its challenge before the prover commits to the cross term, and the student's program makes it accept a fold that contains a false step. The program runs in the page, and the lab measures how often it wins.
+
 The arithmetic and group operations are real. The lab deliberately uses one curve instead of Nova's curve cycle and opens the final folded witness instead of proving it recursively. It is not production crypto, an audited prover, a recursive SNARK, or a zero-knowledge system.
 
 ## Exhibits
@@ -18,6 +20,36 @@ The arithmetic and group operations are real. The lab deliberately uses one curv
 4. **Final opening** recomputes the folded residual and re-derives $Com(W')$ and $Com(E')$ from the values it prints, against the commitments the verifier accumulated with `foldPublic` and never saw a witness for. Because those printed values alone reopen both commitments, nothing is withheld: this NIFS alone is neither zero-knowledge nor a succinct final proof.
 5. **Break it yourself** catches witness tampering and post-transcript $T$ tampering, then demonstrates a successful forgery when a broken verifier reveals $r$ before $T$ is committed.
 6. **Inspectable internals** publish the matrices, witness layout, transcript order, generator DST, edge-case policy, and extension boundaries.
+7. **Challenge** asks students to write the r-first forgery in Python and measures it against fresh games; the corrected order must refuse the same answer.
+
+## Challenge: fold a false step when r comes before Com(T)
+
+The panel after the exhibits (open it with the 🎯 link under the title, or at `#challenge`) runs a
+student's Python program against fresh games. Every game folds two new honest steps of
+$y = x^3 + 3$ into a running instance with the lab's own `proveFold`, makes one new false step
+($y \ne x^3 + 3$), and draws a new challenge $r$. The student is the prover.
+
+- **What the program receives.** `oracle.info()` returns $q$ and both instances ($u$, $x$, $W$, $E$),
+  every number as decimal text. `oracle.challenge()` returns $r$ once per game: this is the broken
+  order, where the verifier reveals $r$ before it has seen $Com(T)$. `oracle.commit([...])` returns
+  the lab's Pedersen commitment to 1 or 2 numbers. `info()` and `commit()` together are free up to 16 calls.
+- **What it must return.** `def forge(oracle) -> dict` returns
+  `{"com_T": <32 bytes>, "W": [w], "E": [e0, e1]}`, every number as decimal text below $q$.
+- **How a game is won.** The lab's own `foldPublic` and `finalCheck` judge the answer with the broken
+  $r$: the folded instance must satisfy relaxed R1CS with the student's $W'$ and $E'$, $W'$ must open
+  $Com(W_1) + r \cdot Com(W_2)$, and $E'$ must open $Com(E_1) + r \cdot Com(T) + r^2 \cdot Com(E_2)$.
+  The same answer is then judged in the corrected order, with $r$ from `deriveChallenge` over the
+  transcript that includes $Com(T)$, and that check must refuse it. Each of the four conditions is
+  tested on its own and explained to the student on its own.
+- **Predicted results.** The worked solution sets $W' = W_1 + rW_2$, chooses $E'$ so that the folded
+  constraints hold, and solves $E' = E_1 + rT + r^2E_2$ for $T$: it wins every game. The starter, and the
+  same solution with $r$ guessed before the challenge (what a prover in the corrected order must do),
+  win with probability below $2^{-250}$ per game, because the answer fixes $r$ up to a few roots of a
+  polynomial. The honest cross term always loses: the false step leaves $r^2(0, -\delta)$ in the residual.
+- **The kit.** `fold-gate-python-kit.zip` (the `python/` folder) plays the same game offline with the
+  standard library and a plain-Python ristretto255 (`labkit/ristretto.py`) checked against RFC 9496 and
+  RFC 9380 vectors. `python/fixtures/fold-forgery.json` holds those published vectors and one fixed game
+  computed with libsodium and Python's `hashlib`; the page's tests and the kit's tests both reproduce it.
 
 ## When to Use It
 
@@ -67,14 +99,16 @@ npm run preview
 ## Build & Verify
 
 ```bash
-npm test               # 18 unit/property tests
+npm test               # 12 Python kit tests, then 28 unit/property tests
 npm run test:coverage  # V8 statement/branch/function/line coverage
 npm run build          # strict TypeScript + Vite production build
-npm run test:a11y      # 19 Playwright tests: 17 production-browser verdict, claims and
-                       # accessibility tests, then 2 coverage-replay checks
+npm run test:a11y      # 33 Playwright tests: 31 production-browser verdict, claims,
+                       # Challenge and accessibility tests, then 2 coverage-replay checks
+npm run test:challenge-mutations  # 59 deliberate mistakes in the Challenge rules,
+                                  # each caught by a named unit test
 ```
 
-The 18 unit tests cover exact cross-term absorption, 64 deterministic field samples, repeated folds, malformed vectors, commitment homomorphism, generator derivation, transcript binding, verifier isolation, final opening, tampering, the challenge-first forgery, and the verifier cost instrumentation. Coverage is gated at 95% statements/lines, 85% branches, and 85% functions across the cryptographic modules. The 19 Playwright tests independently recompute displayed R1CS claims with `BigInt`, compare the rendered folded error commitment against a re-commitment of the opened values, count the real `foldPublic` group operations with a stand-in written for the test alone, exercise verdict retirement and its no-op guard, check real UI states with axe, compute text and control contrast, and check mobile overflow.
+Of the 28 unit tests, 18 cover exact cross-term absorption, 64 deterministic field samples, repeated folds, malformed vectors, commitment homomorphism, generator derivation, transcript binding, verifier isolation, final opening, tampering, the challenge-first forgery, and the verifier cost instrumentation; the other 10 cover the Challenge game: the fixture, each win condition on its own, fresh games, every explanation, wrong answers and limits, and the record. Coverage is gated at 95% statements/lines, 85% branches, and 85% functions across the cryptographic modules. The Playwright tests independently recompute displayed R1CS claims with `BigInt`, compare the rendered folded error commitment against a re-commitment of the opened values, count the real `foldPublic` group operations with a stand-in written for the test alone, exercise verdict retirement and its no-op guard, check real UI states with axe, compute text and control contrast, and check mobile overflow. Thirteen of them cover the Challenge in the real page: the worked solution wins 10 of 10 games, the starter and the control win none, broken rules are errors, and the finished and the stopped panel pass axe and the lab's contrast audits on desktop and phone screens. The verdict-coverage tests judge the lab's own markers; the shared Challenge panel carries markers of its own and is tested by `e2e/challenge.spec.ts`.
 
 **KAT count: 0.** The supplied Nova construction does not publish a standardized NIFS known-answer vector for this toy R1CS. The lab does not invent one; it uses algebraic property tests, independent browser re-derivation, and deterministic RFC 9380 generator checks instead.
 

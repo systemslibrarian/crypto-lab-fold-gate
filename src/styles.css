@@ -124,8 +124,8 @@ var { color: var(--accent-bright); font-family: "IBM Plex Mono", monospace; font
 .residual-pass { border-color: var(--good); background-color: #14221c; }
 .equation { font-family: "IBM Plex Mono","Cascadia Code",monospace; font-size: .78rem; overflow-wrap: anywhere; }
 
-.verdict { display: flex; align-items: center; gap: .55rem; font-size: .84rem; }
-.verdict > span:first-child { position: relative; display: block; flex: 0 0 auto; width: 1.5rem; height: 1.5rem; border-radius: 50%; }
+.verdict:where(:not(#challenge *)) { display: flex; align-items: center; gap: .55rem; font-size: .84rem; }
+.verdict:where(:not(#challenge *)) > span:first-child { position: relative; display: block; flex: 0 0 auto; width: 1.5rem; height: 1.5rem; border-radius: 50%; }
 .verdict-good { color: var(--good); }
 .verdict-good > span:first-child { background-color: var(--good); color: var(--good-ink); }
 .verdict-good > span:first-child::before { content: ""; position: absolute; left: 8px; top: 5px; width: 5px; height: 9px; border-right: 2px solid var(--good-ink); border-bottom: 2px solid var(--good-ink); transform: rotate(45deg); }
@@ -163,7 +163,7 @@ var { color: var(--accent-bright); font-family: "IBM Plex Mono", monospace; font
 .chain-controls label { grid-column: 1/-1; font-weight: 700; }
 .select-wrap { position: relative; display: block; }
 .select-wrap::after { content: ""; position: absolute; pointer-events: none; top: 15px; right: 13px; width: 7px; height: 7px; border-right: 2px solid var(--text-dim); border-bottom: 2px solid var(--text-dim); transform: rotate(45deg); }
-select { width: 100%; min-height: 42px; appearance: none; border: 1px solid var(--border-strong); border-radius: 5px; padding: .55rem 2.2rem .55rem .75rem; background-color: var(--surface-raised); color: var(--text); }
+select:where(:not(#challenge *)) { width: 100%; min-height: 42px; appearance: none; border: 1px solid var(--border-strong); border-radius: 5px; padding: .55rem 2.2rem .55rem .75rem; background-color: var(--surface-raised); color: var(--text); }
 .work-meters { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.3rem; }
 .work-meter { display: grid; grid-template-columns: 1fr auto; gap: .4rem; color: var(--text-dim); font-size: .72rem; }
 .work-meter strong { color: var(--text); }
@@ -194,11 +194,11 @@ select { width: 100%; min-height: 42px; appearance: none; border: 1px solid var(
 .attack-result p { margin: .5rem 0 0; color: var(--text-dim); }
 
 .disclosures { border-top: 1px solid var(--border); }
-details { border-bottom: 1px solid var(--border); }
-summary { padding: 1rem 0; cursor: pointer; font-weight: 700; }
+details:where(:not(#challenge *)) { border-bottom: 1px solid var(--border); }
+summary:where(:not(#challenge *)) { padding: 1rem 0; cursor: pointer; font-weight: 700; }
 .detail-body { padding: 0 0 1.2rem; color: var(--text-dim); }
 .matrix-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: .6rem; }
-pre { margin: 0; padding: .75rem; overflow: auto; border: 1px solid var(--border); background-color: var(--surface); color: var(--text); font-size: .7rem; white-space: pre-wrap; }
+pre:where(:not(#challenge *)) { margin: 0; padding: .75rem; overflow: auto; border: 1px solid var(--border); background-color: var(--surface); color: var(--text); font-size: .7rem; white-space: pre-wrap; }
 .scope-list p { margin: .4rem 0; }
 .scope { display: grid; grid-template-columns: minmax(0,.7fr) minmax(0,1.3fr); gap: 2rem 5rem; }
 .scope-columns { display: grid; grid-template-columns: repeat(2,1fr); gap: 2rem; }
@@ -258,3 +258,52 @@ pre { margin: 0; padding: .75rem; overflow: auto; border: 1px solid var(--border
 #further-reading ul { padding-left: 1.25rem; list-style: disc; }
 #further-reading li + li { margin-top: 0.9rem; }
 #further-reading a { color: var(--text); text-decoration: underline; text-underline-offset: 0.12em; }
+
+/* ---- Student Challenge (the shared panel brings its own stylesheet) ---- */
+/* The page's rules for plain elements and for .verdict skip the panel, so that it keeps its own sizes. */
+.shell > .challenge-callout { margin: 0 0 1.5rem; }
+.shell > .challenge-callout a { color: var(--accent-bright); font-weight: 700; }
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--accent);
+  --student-accent-hover: var(--accent-bright);
+  --student-accent-ink: var(--accent-ink);
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--surface-soft);
+  --student-surface: var(--surface);
+  --student-surface-2: var(--surface-raised);
+  --student-surface-3: #232c38;
+  --student-border: var(--border);
+  --student-border-strong: #6a7a90;
+  --student-text: var(--text);
+  --student-text-dim: var(--text-dim);
+  --student-text-muted: var(--text-muted);
+  --student-neutral: var(--text-dim);
+  --student-neutral-bg: var(--surface-raised);
+  --student-ok: var(--good);
+  --student-ok-bg: #14221c;
+  --student-ok-ink: var(--text);
+  --student-warning: var(--warning);
+  --student-warning-bg: #221e13;
+  --student-alarm: var(--bad);
+  --student-alarm-bg: #25171c;
+  --student-alarm-ink: var(--text);
+  --student-mono: "IBM Plex Mono", "Cascadia Code", monospace;
+  --student-display: "Avenir Next", "Segoe UI", sans-serif;
+  width: min(var(--max), calc(100% - 2rem));
+  margin: 0 auto clamp(2.6rem, 7vw, 5.5rem);
+  padding: clamp(1rem, 3vw, 1.6rem);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  scroll-margin-top: 1rem;
+}
+#challenge pre code { padding: 0; border: 0; background: none; font-size: inherit; }
+#challenge .student-query code { padding: 0; border: 0; background: none; border-radius: 0; }
+#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
+/* This lab's accessibility test asks axe to decide every contrast check. Axe cannot decide text on a
+   gradient, or text that is only a symbol. So the menu draws its arrow the way the lab's own menu
+   does, and the two result icons are hidden. The words next to each icon say the same. */
+#challenge #student-exercise { background-image: none; }
+#challenge .field:has(> #student-exercise) { position: relative; }
+#challenge .field:has(> #student-exercise)::after { content: ""; position: absolute; pointer-events: none; right: 14px; bottom: 18px; width: 7px; height: 7px; border-right: 2px solid var(--text-dim); border-bottom: 2px solid var(--text-dim); transform: rotate(45deg); }
+#challenge .student-result-icon { display: none; }

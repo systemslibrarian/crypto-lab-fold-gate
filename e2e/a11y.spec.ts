@@ -37,3 +37,23 @@ test('supports keyboard focus and a narrow viewport without overflow', async ({ 
   const dimensions = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }))
   expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.client)
 })
+test('the finished and the stopped Challenge pass the same audits', async ({ page }) => {
+  test.setTimeout(240_000)
+  const audit = async (state: string): Promise<void> => {
+    expect(await axeFindings(page), `axe: ${state}`).toEqual([])
+    expect(await auditTextContrast(page), `text contrast: ${state}`).toEqual([])
+    expect(await auditNonTextContrast(page), `non-text contrast: ${state}`).toEqual([])
+    expect(formatControlNameFailures(await auditControlNames(page)), `control names: ${state}`).toEqual([])
+  }
+  // Every folded part open, once with a finished batch and once with a run that stopped on an error.
+  for (const summary of await page.locator('#challenge summary:visible').all()) await summary.click()
+  await page.locator('#student-load-worked').click()
+  await page.locator('#student-run').click()
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 120_000 })
+  await expect(page.locator('#student-wins')).toHaveText('10')
+  await audit('Challenge result')
+  await page.locator('#student-code').fill('def forge(oracle) -> dict:\n    raise RuntimeError("stopped on purpose")\n')
+  await page.locator('#student-run').click()
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 })
+  await audit('Challenge error')
+})

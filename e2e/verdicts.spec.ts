@@ -107,7 +107,8 @@ test.beforeEach(async ({ page }) => openLab(page))
 test('every rendered verdict marker has a recorded mutation that kills it', async ({ page }) => {
   const rendered = new Set<string>()
   await driveEveryState(page, async () => {
-    for (const id of await page.locator('[data-verdict]').evaluateAll((elements) => elements.map((element) => element.getAttribute('data-verdict') ?? ''))) rendered.add(id)
+    // The Challenge panel is a shared component with markers and tests of its own (challenge.spec.ts).
+    for (const id of await page.locator('[data-verdict]').evaluateAll((elements) => elements.filter((element) => !element.closest('#challenge')).map((element) => element.getAttribute('data-verdict') ?? ''))) rendered.add(id)
   })
   assertCoverage(rendered, VERDICT_MUTATIONS, 'expectVerdict', 'verdict')
 })
@@ -117,7 +118,7 @@ test('every rendered measurement marker has a recorded mutation that kills it', 
   await driveEveryState(page, async () => {
     // Markers that sit ON a verdict element are that verdict under another name and are covered by
     // its own record; everything else carrying data-claim is a measurement in its own right.
-    for (const id of await page.locator('[data-claim]:not([data-verdict])').evaluateAll((elements) => elements.map((element) => element.getAttribute('data-claim') ?? ''))) rendered.add(id)
+    for (const id of await page.locator('[data-claim]:not([data-verdict])').evaluateAll((elements) => elements.filter((element) => !element.closest('#challenge')).map((element) => element.getAttribute('data-claim') ?? ''))) rendered.add(id)
   })
   assertCoverage(rendered, CLAIM_MUTATIONS, 'expectClaim', 'measurement')
 })

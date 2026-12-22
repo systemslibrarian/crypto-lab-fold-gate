@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from '@playwright/test'
 
 const port = 4695
@@ -10,7 +11,8 @@ export default defineConfig({
   reporter: 'list',
   // Clears the run-scoped sink that records which verdict assertions actually executed, before any
   // worker exists, so a leftover file cannot stand in for assertions this run never made.
-  globalSetup: './e2e/observation-reset.ts',
+  // Absolute, so that a config that wraps this one from another folder finds the same file.
+  globalSetup: fileURLToPath(new URL('./e2e/observation-reset.ts', import.meta.url)),
   use: {
     baseURL,
     colorScheme: 'dark',

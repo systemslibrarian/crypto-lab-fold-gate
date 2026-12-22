@@ -1,0 +1,364 @@
+{
+  "recordedAt": "2026-12-22T19:10:47.450Z",
+  "testFile": "src/challenge/fold-forgery.test.ts",
+  "sourceSha256": "a5411679a4c4ccc8c92e27c1d0ae86524fd69e49ac89850d240fe47e6cb51bab",
+  "baselineArtifactSha256": "3902fa0bdf6a7a4c7aaad7062cb4d2a71031671fede64c2d0590f404d501e948",
+  "restoredArtifactSha256": "3902fa0bdf6a7a4c7aaad7062cb4d2a71031671fede64c2d0590f404d501e948",
+  "mutations": [
+    {
+      "name": "the relaxed constraints are not checked",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "51513c3577199456cb7d6b5851f2028fe28641ad9bde2f60325d0a717d08dfc4",
+      "failedTest": "needs the constraints, both commitments and the corrected refusal, each on its own"
+    },
+    {
+      "name": "the witness commitment is not checked",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "3dbc447b328c70442de3eab8389834bbcaf74f9b0469f7331ceb997c6ab06731",
+      "failedTest": "needs the constraints, both commitments and the corrected refusal, each on its own"
+    },
+    {
+      "name": "the error commitment is not checked",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "8a51fb6e34c2602381d5ff5e71f980e0b05c97081bcd4b4d12c8bc5a42be44ad",
+      "failedTest": "needs the constraints, both commitments and the corrected refusal, each on its own"
+    },
+    {
+      "name": "the corrected order is not asked",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "371cd958bfc49fe41af6fb05fd632c1b8033da1a4a61785e98ca36f331f01473",
+      "failedTest": "needs the constraints, both commitments and the corrected refusal, each on its own"
+    },
+    {
+      "name": "the constraints are dropped from the win",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "98e144643e00184a188c6a59b7a4faf8139c056b82695ee13c6947a70f5b4f33",
+      "failedTest": "needs the constraints, both commitments and the corrected refusal, each on its own"
+    },
+    {
+      "name": "the witness commitment is dropped from the win",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "480947ddaa04d1804fc5431b0055909ce34731f41c0ed39bcd7a9f344a01251e",
+      "failedTest": "needs the constraints, both commitments and the corrected refusal, each on its own"
+    },
+    {
+      "name": "the error commitment is dropped from the win",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "d12e1d2c7c696c8e5c08b7d70dd4121c57652bc92ecd70ec921cc5f0dfc2c9ff",
+      "failedTest": "needs the constraints, both commitments and the corrected refusal, each on its own"
+    },
+    {
+      "name": "the corrected refusal is dropped from the win",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "53f13593e8c49c6ee05acfed0ce78c83a5e315cc06accaed4f1d88d73c9ca2fb",
+      "failedTest": "needs the constraints, both commitments and the corrected refusal, each on its own"
+    },
+    {
+      "name": "the corrected order reuses the broken r",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "93ebd5bb3dd3d3d31fc8b29590d71223ebe5d6b2ac3114ac3b3752abef3492b5",
+      "failedTest": "reproduces the fixture: generators, commitments, the honest fold and the forgery"
+    },
+    {
+      "name": "the broken verifier folds with the corrected r",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "b03232f4ac33476d0198d4246d9cfcbe07e840f5ee5776546d980a6f84324fe8",
+      "failedTest": "is won by the forgery in fresh games, and lost by a guessed r and by the honest cross term"
+    },
+    {
+      "name": "the opened instance keeps u = 1",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "3a0bd6cced8056299b45b055ddaf2a648931bfcad10b5f66bfedeb7351e9811b",
+      "failedTest": "needs the constraints, both commitments and the corrected refusal, each on its own"
+    },
+    {
+      "name": "the opened E is read in the wrong order",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "785d90c51c3130c74e4e3ce01d2d2a5528c0c94a7e5de55b62451434edaafa77",
+      "failedTest": "needs the constraints, both commitments and the corrected refusal, each on its own"
+    },
+    {
+      "name": "the residual shown is the false step and not the fold",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "2f551f3444167f5dc2f17db4bf6d1f23bac69419635096654843c799f63eb129",
+      "failedTest": "reproduces the fixture: generators, commitments, the honest fold and the forgery"
+    },
+    {
+      "name": "every game has the same r",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "17afbfd0394b25f89f207e0d5fecc31033c624473bfe5f72f8ad89fb67503b1d",
+      "failedTest": "draws fresh instances, a fresh false step and a fresh r for every game"
+    },
+    {
+      "name": "every false step has the same error",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "ee657f789974f9fefc4ded2c641694a99fc1aeaf0141cbacd69fb44375335085",
+      "failedTest": "draws fresh instances, a fresh false step and a fresh r for every game"
+    },
+    {
+      "name": "the false step is true",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "e4307998ce2a4210e28fb32479ffff5d2b0ff924619605c4383487d18ca1ae28",
+      "failedTest": "draws fresh instances, a fresh false step and a fresh r for every game"
+    },
+    {
+      "name": "every running instance is the same",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "bdf041719d68f1aa7b4e38a6cf43ee8d3552cb3c5a1827ba4a28c52059b23ae8",
+      "failedTest": "draws fresh instances, a fresh false step and a fresh r for every game"
+    },
+    {
+      "name": "the running instance is a plain step with u = 1",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "8ace0174f46569191d767454d01ba5572505ebd65655fbebe2b1cd16a77c655e",
+      "failedTest": "draws fresh instances, a fresh false step and a fresh r for every game"
+    },
+    {
+      "name": "every false step has the same x",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "9ba7d846a8f891af92b726d2f9e212aa335c27c9f330515d90cdb9754ba42f39",
+      "failedTest": "draws fresh instances, a fresh false step and a fresh r for every game"
+    },
+    {
+      "name": "a zero error is allowed",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "c364d32624b1682254e403cff15cfc36938bcecf69312f4b4d8c51e819f8dcfe",
+      "failedTest": "draws fresh instances, a fresh false step and a fresh r for every game"
+    },
+    {
+      "name": "a zero challenge is allowed",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "7f146408e672567156636614fcc614551afb97bbee8ac004cbd22a195acc1d4e",
+      "failedTest": "draws fresh instances, a fresh false step and a fresh r for every game"
+    },
+    {
+      "name": "info() gives a wrong q",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "77d53b344e73088abb18757dcf9063e8661a58db29eaa93c80876f5587d1c3ce",
+      "failedTest": "pins the budget, the free calls, the answer and what info() discloses"
+    },
+    {
+      "name": "info() gives instance 2 twice",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "2610054a63a487c733824ee3fdb9636aece096d362b9f43b01d3045dcb8b996c",
+      "failedTest": "pins the budget, the free calls, the answer and what info() discloses"
+    },
+    {
+      "name": "info() discloses r",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "22e87607b9d92eb5fa120c3104225252c6e022267c0ec9f639c7fef7ad2ebbb6",
+      "failedTest": "pins the budget, the free calls, the answer and what info() discloses"
+    },
+    {
+      "name": "info() withholds E",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "9cdda3aab7b53a5d0748cfa34d23740b2688388c8dcc241355b9bee6965417e2",
+      "failedTest": "pins the budget, the free calls, the answer and what info() discloses"
+    },
+    {
+      "name": "challenge() answers with another r",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "0f922fdf73f911906296b4001664bd1f23db7123aad7b109b4e0d0050e9871a8",
+      "failedTest": "is won by the forgery in fresh games, and lost by a guessed r and by the honest cross term"
+    },
+    {
+      "name": "commit() commits to an extra value",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "b19b939eb767ebf1dd19f6bb5575372e9020b989df83ea657366adfc85ca99ca",
+      "failedTest": "reproduces the fixture: generators, commitments, the honest fold and the forgery"
+    },
+    {
+      "name": "two challenges per game on the page",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "fdfc9329097a7eb6b4cffaff5b040832c0b3648d3fc1f5fec29d5527db266150",
+      "failedTest": "pins the budget, the free calls, the answer and what info() discloses"
+    },
+    {
+      "name": "the challenge budget is not enforced",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "a61a8d840e6f60ff6c813614234cd8f85e63e33c22b1f789360cd615295fe2c0",
+      "failedTest": "cannot wait for a good draw: r is drawn once and challenge() answers once"
+    },
+    {
+      "name": "info() counts against the budget",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "d8553a8b41916cc2154f1e86e24c9220f87dcc91a89824a7c6f841e1467061ef",
+      "failedTest": "is won by the forgery in fresh games, and lost by a guessed r and by the honest cross term"
+    },
+    {
+      "name": "commit() counts against the budget",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "e15d30c7c011da12a4ed0f942b1107ad69e43eec898db354928e52aaee6989d6",
+      "failedTest": "is won by the forgery in fresh games, and lost by a guessed r and by the honest cross term"
+    },
+    {
+      "name": "challenge() is free",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "060fbee78332b1c9d61f8a285ca3983db4456ba659ec2035cc2cae5e00681c4a",
+      "failedTest": "cannot wait for a good draw: r is drawn once and challenge() answers once"
+    },
+    {
+      "name": "more free calls than the page says",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "628383fa41bc82a8033a257861c785e51d211ac347476828d596e2609de41589",
+      "failedTest": "pins the budget, the free calls, the answer and what info() discloses"
+    },
+    {
+      "name": "the free-call limit is not enforced",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "3ff210f798e35ed05f60dcaebc1dbad68b6ba4c954fafb19c02c3a98c36a30b0",
+      "failedTest": "stops the game on a wrong answer, a wrong argument or too many calls"
+    },
+    {
+      "name": "longer numbers than the page says",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "4fc0462f6929f0ec04778cbcaefbec646f02013c2074a660f29ffc5e761f6504",
+      "failedTest": "pins the budget, the free calls, the answer and what info() discloses"
+    },
+    {
+      "name": "an extra key is accepted",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "fe3e231d2efe80d1cd872844a2d829ae713d337cf6aa754f6e7dbd199059b1ca",
+      "failedTest": "stops the game on a wrong answer, a wrong argument or too many calls"
+    },
+    {
+      "name": "a longer com_T is accepted",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "c0b067bb84a133eb425ba9e9d9fa0209b2a373c4dd28a41d45440156aea127df",
+      "failedTest": "stops the game on a wrong answer, a wrong argument or too many calls"
+    },
+    {
+      "name": "an invalid encoding counts as the zero point",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "1aa8c1d7cb8aad8676e67efc3c5cccb03e0017e78386a719c4c5ea28b396d343",
+      "failedTest": "accepts the published group elements and refuses the published invalid encodings"
+    },
+    {
+      "name": "W and E are checked before com_T",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "1fbac3c3fdda5b83d4daa31e44e5048d059c5acc494f77d4aa3d8b95a5eefae3",
+      "failedTest": "stops the game on a wrong answer, a wrong argument or too many calls"
+    },
+    {
+      "name": "W may hold two numbers",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "f738a103df29c7ffbc4276fa8281aa0144667bef71dea010279b606a07f99361",
+      "failedTest": "stops the game on a wrong answer, a wrong argument or too many calls"
+    },
+    {
+      "name": "a number may be sent as a number",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "cc1cefbcade438b6cce65369e469a5f100177f577e309d757da5fb3a4a499d33",
+      "failedTest": "stops the game on a wrong answer, a wrong argument or too many calls"
+    },
+    {
+      "name": "signs, spaces and underscores are allowed",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "2bd4388d08ef575369c745a634b9c13d9a2cded85ee973e5688fc127aaaa9f81",
+      "failedTest": "stops the game on a wrong answer, a wrong argument or too many calls"
+    },
+    {
+      "name": "the length of a number is not checked",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "2f49255f4989deb357462e19f1b31cb05ea099dd89d0857daf6e090fd36a1fa5",
+      "failedTest": "stops the game on a wrong answer, a wrong argument or too many calls"
+    },
+    {
+      "name": "q itself is accepted",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "05405b33f7951afd47bbe244043bcb2225c07ca944d66499f378e99ba4203637",
+      "failedTest": "stops the game on a wrong answer, a wrong argument or too many calls"
+    },
+    {
+      "name": "commit() takes three values",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "9f22979107695e0497b36cf67c49a38c67542c13526ecb1b78f44e5acdfa00fd",
+      "failedTest": "stops the game on a wrong answer, a wrong argument or too many calls"
+    },
+    {
+      "name": "commit() takes no values",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "c0d9a8ac69e625b76426113cc84538961b5b5c643dc1cfb4712b0746c4333825",
+      "failedTest": "stops the game on a wrong answer, a wrong argument or too many calls"
+    },
+    {
+      "name": "E may hold one number",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "25572563ad933196f1ed613dafa5966c559f256fb084ae1e4ae59936bffeee49",
+      "failedTest": "stops the game on a wrong answer, a wrong argument or too many calls"
+    },
+    {
+      "name": "info() takes an argument",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "ab40d2c28db56573ea092f104214c6e7353e1e51a988daf4010c189125351dc6",
+      "failedTest": "stops the game on a wrong answer, a wrong argument or too many calls"
+    },
+    {
+      "name": "challenge() takes an argument",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "7f18cda30d689291f4a63c3cdf52bd82b8fc737da226db7a95644642025e3289",
+      "failedTest": "stops the game on a wrong answer, a wrong argument or too many calls"
+    },
+    {
+      "name": "any argument counts as none",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "a2de7cdb8ba62719b6358fc39ff047c3ea0fa480a2694c513b5ae5e70cf098f4",
+      "failedTest": "stops the game on a wrong answer, a wrong argument or too many calls"
+    },
+    {
+      "name": "the win has another title",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "3e37c325a1f96679cc14371c1149d7eb48ffd7464295e70525e29c99a2210d79",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "a missing witness is reported as a constraint problem",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "5703e56de0592545b1a9162a383edffbeab2e8b32c58c41b38d2c28a86a6ca1a",
+      "failedTest": "is won by the forgery in fresh games, and lost by a guessed r and by the honest cross term"
+    },
+    {
+      "name": "a wrong error commitment is named before a wrong witness",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "da64328c7beb2223071050245bea2549c0790a6009632adb893048ed303c1d24",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the residual is printed in the wrong order",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "32b852b95b8b3d0fe7c31db2caa31bd9bdea58db515ef25c13844000e95b4585",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "long numbers are cut elsewhere",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "47dd610af58440ca572e19300d9977409d0755f3284b118f84acaf4cc8f7cf06",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the record names the broken r as the corrected one",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "b58e5623f2c67b11074d70a4c040f6e9247182ad47af8a48688d0d46e58587bc",
+      "failedTest": "records both verifiers with the result"
+    },
+    {
+      "name": "the record shows the wrong residual",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "9abd4cd52a90571524dc67fa86c224c7ee7ad8010b766707ba4195259fa1501f",
+      "failedTest": "records both verifiers with the result"
+    },
+    {
+      "name": "the record shows another commitment",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "9a50507ec8af50df3cd32793cd8ee98e5d627382bf2eb2fcc81b7c47171662c6",
+      "failedTest": "records both verifiers with the result"
+    },
+    {
+      "name": "the record flips the constraint check",
+      "file": "src/challenge/fold-forgery.ts",
+      "artifactSha256": "6740c5f36b515374603f194d4cfb063e5cf303e520437982fa77f83193049f5b",
+      "failedTest": "records both verifiers with the result"
+    }
+  ],
+  "allKilled": true
+}

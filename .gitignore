@@ -10,3 +10,4 @@ _MASTER-TEMPLATE.md
 CRYPTO-LAB-TEMPLATE.md
 .verdict-run/
 chat.md
+__pycache__/

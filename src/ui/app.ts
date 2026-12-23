@@ -115,7 +115,6 @@ function template(): string {
   const pairOps = verifierGroupOps(publicLeft, publicRight, result.proof.commitmentT, result.proof.challenge)
 
   return `
-    <div class="shell">
       <header class="cl-hero">
         <div class="cl-hero-main">
           <h1 class="cl-hero-title">Fold Gate</h1>
@@ -129,6 +128,17 @@ function template(): string {
       </header>
       <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
 
+      <nav class="exhibit-strip" aria-label="Exhibits">
+        <ol role="list">
+          <li><a class="exhibit-strip-item" href="#exhibit-1"><span class="exhibit-strip-num" aria-hidden="true">01</span> Fold walkthrough</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-2"><span class="exhibit-strip-num" aria-hidden="true">02</span> Verifier lane</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-3"><span class="exhibit-strip-num" aria-hidden="true">03</span> Keep folding</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-4"><span class="exhibit-strip-num" aria-hidden="true">04</span> Break it yourself</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-5"><span class="exhibit-strip-num" aria-hidden="true">05</span> Inspect the math</a></li>
+          <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">06</span> Challenge</a></li>
+        </ol>
+      </nav>
+
       <section class="intro" aria-labelledby="intro-title">
         <div>
           <p class="section-kicker">THE IDEA</p>
@@ -140,7 +150,7 @@ function template(): string {
         </div>
       </section>
 
-      <section class="mechanism" aria-labelledby="mechanism-title">
+      <section id="exhibit-1" class="mechanism" aria-labelledby="mechanism-title">
         <div class="section-heading">
           <div>
             <p class="section-kicker">01 · FOLD WALKTHROUGH</p>
@@ -227,7 +237,7 @@ function template(): string {
         </div>
       </section>
 
-      <section class="verifier-section" aria-labelledby="verifier-title">
+      <section id="exhibit-2" class="verifier-section" aria-labelledby="verifier-title">
         <div class="section-heading">
           <div>
             <p class="section-kicker">02 · VERIFIER LANE</p>
@@ -252,7 +262,7 @@ function template(): string {
         <p class="boundary-note"><strong>Boundary:</strong> a recursive system would put this verifier inside an augmented step circuit. That circuit is deliberately not built here.</p>
       </section>
 
-      <section class="chain-section" aria-labelledby="chain-title">
+      <section id="exhibit-3" class="chain-section" aria-labelledby="chain-title">
         <div class="section-heading">
           <div>
             <p class="section-kicker">03 · KEEP FOLDING</p>
@@ -292,7 +302,7 @@ function template(): string {
         <div id="chain-result" class="chain-result" hidden></div>
       </section>
 
-      <section class="break-section" aria-labelledby="break-title">
+      <section id="exhibit-4" class="break-section" aria-labelledby="break-title">
         <div class="section-heading">
           <div>
             <p class="section-kicker">04 · BREAK IT YOURSELF</p>
@@ -325,7 +335,7 @@ function template(): string {
         </div>
       </section>
 
-      <section class="internals" aria-labelledby="internals-title">
+      <section id="exhibit-5" class="internals" aria-labelledby="internals-title">
         <div class="section-heading">
           <div>
             <p class="section-kicker">05 · INSPECT THE MATH</p>
@@ -367,6 +377,8 @@ function template(): string {
         </div>
       </section>
 
+      <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
+
       <section class="scope" aria-labelledby="scope-title">
         <div>
           <p class="section-kicker">HONEST SCOPE</p>
@@ -402,13 +414,47 @@ function template(): string {
           <a href="https://doi.org/10.1007/978-3-540-78524-8_1">Valiant · Incrementally Verifiable Computation · TCC 2008</a>
         </div>
       </section>
-    </div>
   `
+}
+
+/**
+ * The exhibit strip is a jump menu: every exhibit is on the page at once. The link of the exhibit
+ * that is under the top of the window carries aria-current, which the strip underlines.
+ */
+function markCurrentExhibit(root: HTMLElement): void {
+  const links = Array.from(root.querySelectorAll<HTMLAnchorElement>('.exhibit-strip-item'))
+  const targets = links.map((link) => document.getElementById(link.hash.slice(1)))
+  const update = (): void => {
+    const line = Math.min(window.innerHeight * 0.3, 240)
+    let current = -1
+    targets.forEach((target, index) => {
+      if (!target) return
+      const box = target.getBoundingClientRect()
+      if (box.top <= line && box.bottom > line) current = index
+    })
+    links.forEach((link, index) => {
+      if (index === current) link.setAttribute('aria-current', 'true')
+      else link.removeAttribute('aria-current')
+    })
+  }
+  let queued = false
+  const schedule = (): void => {
+    if (queued) return
+    queued = true
+    requestAnimationFrame(() => {
+      queued = false
+      update()
+    })
+  }
+  window.addEventListener('scroll', schedule, { passive: true })
+  window.addEventListener('resize', schedule)
+  update()
 }
 
 export function mountApp(root: HTMLElement | null): void {
   if (!root) throw new Error('Missing #app mount point')
   root.innerHTML = template()
+  markCurrentExhibit(root)
 
   let phase = 0
   const advance = root.querySelector<HTMLButtonElement>('#advance-phase')!

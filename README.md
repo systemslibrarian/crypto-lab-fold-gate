@@ -173,11 +173,6 @@ Per-fold cost is what stays constant. Total verifier work is not: this lab build
 
 **Sources reviewed 15 November 2026:** every link above was resolved and its title and authors checked against the publisher's record. The Valiant DOI was corrected: `10.1007/978-3-540-92600-6_1` is not a registered DOI and returns 404 at doi.org. The paper is `10.1007/978-3-540-78524-8_1`, TCC 2008, pp. 1–18. The citation text was already right.
 
----
-
-*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
 ## Further reading
 
 <!-- BEGIN GENERATED FURTHER READING -->
@@ -204,3 +199,9 @@ The page and this list share `src/reading.json`, and Related demos below comes f
 - [STARK Tower](https://systemslibrarian.github.io/crypto-lab-stark-tower/)
 
 <!-- END GENERATED RELATED DEMOS -->
+
+---
+
+*One of the browser demos in the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*

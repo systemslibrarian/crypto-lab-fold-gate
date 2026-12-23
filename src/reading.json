@@ -1,5 +1,37 @@
 [
   {
+    "label": "Original Nova paper",
+    "citation": "A. Kothapalli, S. Setty, I. Tzialla. Nova: Recursive Zero-Knowledge Arguments from Folding Schemes. Advances in Cryptology – CRYPTO 2022, pp. 359–388, Springer, 2022.",
+    "doi": "10.1007/978-3-031-15985-5_13",
+    "catalogId": "CL295",
+    "checkedUtc": "2026-12-23",
+    "note": "Introduces Nova, a recursive proof system built from a folding scheme for relaxed R1CS over a single group; Exhibits 1 to 4 implement its non-interactive folding step, with the cross term T and the error vector E, and leave out the recursive circuit and the final compressing proof."
+  },
+  {
+    "label": "Pedersen commitment paper",
+    "citation": "T. P. Pedersen. Non-Interactive and Information-Theoretic Secure Verifiable Secret Sharing. Advances in Cryptology – CRYPTO ’91, pp. 129–140, Springer, 1992.",
+    "doi": "10.1007/3-540-46766-1_9",
+    "catalogId": "CL10115",
+    "checkedUtc": "2026-12-23",
+    "note": "The verifiable secret-sharing paper that this lab and its Challenge card cite for the commitment Com; here the prover commits to W, E and T with Pedersen vector commitments over ristretto255, and the verifier folds those commitments with the same r that folds the vectors."
+  },
+  {
+    "label": "Weak Fiat-Shamir attacks on proof systems",
+    "citation": "Q. Dao, J. Miller, O. Wright, P. Grubbs. Weak Fiat-Shamir Attacks on Modern Proof Systems. 2023 IEEE Symposium on Security and Privacy (SP), pp. 199–216, IEEE, 2023.",
+    "doi": "10.1109/sp46215.2023.10179408",
+    "catalogId": "EP2023-0691",
+    "checkedUtc": "2026-12-23",
+    "note": "Finds 30 implementations, across 12 modern proof systems, that apply the Fiat-Shamir transformation in its weak form, and gives knowledge-soundness attacks on Bulletproofs, Plonk, Spartan and Wesolowski’s VDF; Exhibit 5 (Break it yourself) and the Challenge show a related mistake, a verifier that fixes r before Com(T) is in the transcript and so accepts a fold of a false step, while the lab’s own transcript hashes both instances and Com(T) before deriving r."
+  },
+  {
+    "label": "Soundness break in Nova’s curve-cycle implementation",
+    "citation": "W. Nguyen, D. Boneh, S. Setty. Revisiting the Nova Proof System on a Cycle of Curves. Advances in Financial Technologies (AFT 2023), LIPIcs 282, pp. 18:1–18:22, Schloss Dagstuhl, 2023.",
+    "doi": "10.4230/LIPIcs.AFT.2023.18",
+    "catalogId": "CL487",
+    "checkedUtc": "2026-12-23",
+    "note": "Points out a soundness vulnerability in the original implementation of Nova on a 2-cycle of elliptic curves, shown with a convincing proof of 2^75 rounds of the Minroot VDF made in 116 milliseconds, proves a modified 2-cycle scheme secure, and shows that Nova’s folding is malleable; this lab keeps to the single group of the original paper and does not build the curve cycle."
+  },
+  {
     "label": "Hash-to-curve component",
     "citation": "A. Faz-Hernandez, S. Scott, N. Sullivan, R. S. Wahby, C. A. Wood. Hashing to Elliptic Curves. RFC 9380, RFC Editor, 2023.",
     "doi": "10.17487/RFC9380",

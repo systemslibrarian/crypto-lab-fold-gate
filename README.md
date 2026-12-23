@@ -90,12 +90,6 @@ npm run build
 npm run preview
 ```
 
-## Related Demos
-
-- [SNARK Arena](https://systemslibrarian.github.io/crypto-lab-snark-arena/) for proof-system tradeoffs and final compression context.
-- [Polynomial Forge](https://systemslibrarian.github.io/crypto-lab-polynomial-forge/) for polynomial commitment mechanics.
-- [STARK Tower](https://systemslibrarian.github.io/crypto-lab-stark-tower/) for a contrasting transparent proof architecture.
-
 ## Build & Verify
 
 ```bash
@@ -188,9 +182,25 @@ Per-fold cost is what stays constant. Total verifier work is not: this lab build
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Original Nova paper.** A. Kothapalli, S. Setty, I. Tzialla. Nova: Recursive Zero-Knowledge Arguments from Folding Schemes. Advances in Cryptology – CRYPTO 2022, pp. 359–388, Springer, 2022. [doi:10.1007/978-3-031-15985-5_13](https://doi.org/10.1007/978-3-031-15985-5_13). Introduces Nova, a recursive proof system built from a folding scheme for relaxed R1CS over a single group; Exhibits 1 to 4 implement its non-interactive folding step, with the cross term T and the error vector E, and leave out the recursive circuit and the final compressing proof.
+- **Pedersen commitment paper.** T. P. Pedersen. Non-Interactive and Information-Theoretic Secure Verifiable Secret Sharing. Advances in Cryptology – CRYPTO ’91, pp. 129–140, Springer, 1992. [doi:10.1007/3-540-46766-1_9](https://doi.org/10.1007/3-540-46766-1_9). The verifiable secret-sharing paper that this lab and its Challenge card cite for the commitment Com; here the prover commits to W, E and T with Pedersen vector commitments over ristretto255, and the verifier folds those commitments with the same r that folds the vectors.
+- **Weak Fiat-Shamir attacks on proof systems.** Q. Dao, J. Miller, O. Wright, P. Grubbs. Weak Fiat-Shamir Attacks on Modern Proof Systems. 2023 IEEE Symposium on Security and Privacy (SP), pp. 199–216, IEEE, 2023. [doi:10.1109/sp46215.2023.10179408](https://doi.org/10.1109/sp46215.2023.10179408). Finds 30 implementations, across 12 modern proof systems, that apply the Fiat-Shamir transformation in its weak form, and gives knowledge-soundness attacks on Bulletproofs, Plonk, Spartan and Wesolowski’s VDF; Exhibit 5 (Break it yourself) and the Challenge show a related mistake, a verifier that fixes r before Com(T) is in the transcript and so accepts a fold of a false step, while the lab’s own transcript hashes both instances and Com(T) before deriving r.
+- **Soundness break in Nova’s curve-cycle implementation.** W. Nguyen, D. Boneh, S. Setty. Revisiting the Nova Proof System on a Cycle of Curves. Advances in Financial Technologies (AFT 2023), LIPIcs 282, pp. 18:1–18:22, Schloss Dagstuhl, 2023. [doi:10.4230/LIPIcs.AFT.2023.18](https://doi.org/10.4230/LIPIcs.AFT.2023.18). Points out a soundness vulnerability in the original implementation of Nova on a 2-cycle of elliptic curves, shown with a convincing proof of 2^75 rounds of the Minroot VDF made in 116 milliseconds, proves a modified 2-cycle scheme secure, and shows that Nova’s folding is malleable; this lab keeps to the single group of the original paper and does not build the curve cycle.
 - **Hash-to-curve component.** A. Faz-Hernandez, S. Scott, N. Sullivan, R. S. Wahby, C. A. Wood. Hashing to Elliptic Curves. RFC 9380, RFC Editor, 2023. [doi:10.17487/RFC9380](https://doi.org/10.17487/RFC9380). The mapping specification used by the group commitment component.
 - **ristretto255 component.** H. de Valence, J. Grigg, M. Hamburg, I. Lovecruft, G. Tankersley, F. Valsorda. The ristretto255 and decaf448 Groups. RFC 9496, RFC Editor, 2023. [doi:10.17487/RFC9496](https://doi.org/10.17487/RFC9496). The prime-order group encoding specification for the commitment component.
 
 <!-- END GENERATED FURTHER READING -->
 
-The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+The page and this list share `src/reading.json`, and Related demos below comes from `src/related.json`. Run `npm run reading:write` in the application directory after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [SNARK Arena](https://systemslibrarian.github.io/crypto-lab-snark-arena/)
+- [Polynomial Forge](https://systemslibrarian.github.io/crypto-lab-polynomial-forge/)
+- [STARK Tower](https://systemslibrarian.github.io/crypto-lab-stark-tower/)
+
+<!-- END GENERATED RELATED DEMOS -->

@@ -40,6 +40,77 @@
       "crossrefPages": null,
       "officialSource": "https://www.rfc-editor.org/info/rfc9496",
       "crossrefSource": "https://api.crossref.org/works/10.17487/RFC9496"
+    },
+    {
+      "doi": "10.1007/978-3-031-15985-5_13",
+      "title": "Nova: Recursive Zero-Knowledge Arguments from Folding Schemes",
+      "authors": [
+        "Abhiram Kothapalli",
+        "Srinath Setty",
+        "Ioanna Tzialla"
+      ],
+      "year": 2022,
+      "venue": "Advances in Cryptology – CRYPTO 2022",
+      "publisher": "Springer",
+      "pages": "359-388",
+      "catalogId": "CL295",
+      "citation": "A. Kothapalli, S. Setty, I. Tzialla. Nova: Recursive Zero-Knowledge Arguments from Folding Schemes. Advances in Cryptology – CRYPTO 2022, pp. 359–388, Springer, 2022.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-031-15985-5_13",
+      "catalogIdentityStatus": "Title and first author matched the Master Catalog row, which holds the ePrint version (2021/370, year 2021, no DOI); the published CRYPTO 2022 DOI is cited instead. OpenAlex has no abstract for this DOI, so the note claims no more than the title, the lab's own text and the OpenAlex abstract of 10.4230/LIPIcs.AFT.2023.18, which describes Nova as a recursive proof system built from a folding scheme for relaxed R1CS and says the CRYPTO 2022 paper presented it over a single elliptic-curve group."
+    },
+    {
+      "doi": "10.1007/3-540-46766-1_9",
+      "title": "Non-Interactive and Information-Theoretic Secure Verifiable Secret Sharing",
+      "authors": [
+        "Torben Pryds Pedersen"
+      ],
+      "year": 1992,
+      "venue": "Advances in Cryptology – CRYPTO ’91",
+      "publisher": "Springer",
+      "pages": "129-140",
+      "catalogId": "CL10115",
+      "citation": "T. P. Pedersen. Non-Interactive and Information-Theoretic Secure Verifiable Secret Sharing. Advances in Cryptology – CRYPTO ’91, pp. 129–140, Springer, 1992.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-46766-1_9",
+      "catalogIdentityStatus": "DOI, title, year and first author matched the Master Catalog row (OpenAlex dates this DOI 2007, the date of the online edition; the citation keeps the 1992 proceedings year from the catalog). OpenAlex has no abstract for this paper, so the note claims no more than the title and the lab's own text, which cites this paper for the commitment."
+    },
+    {
+      "doi": "10.1109/sp46215.2023.10179408",
+      "title": "Weak Fiat-Shamir Attacks on Modern Proof Systems",
+      "authors": [
+        "Quang Dao",
+        "Jim Miller",
+        "Opal Wright",
+        "Paul Grubbs"
+      ],
+      "year": 2023,
+      "venue": "2023 IEEE Symposium on Security and Privacy (SP)",
+      "publisher": "IEEE",
+      "pages": "199-216",
+      "catalogId": "EP2023-0691",
+      "citation": "Q. Dao, J. Miller, O. Wright, P. Grubbs. Weak Fiat-Shamir Attacks on Modern Proof Systems. 2023 IEEE Symposium on Security and Privacy (SP), pp. 199–216, IEEE, 2023.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp46215.2023.10179408",
+      "catalogIdentityStatus": "DOI, title, year and first author matched the Master Catalog row. The note was checked against the OpenAlex abstract."
+    },
+    {
+      "doi": "10.4230/LIPIcs.AFT.2023.18",
+      "title": "Revisiting the Nova Proof System on a Cycle of Curves",
+      "authors": [
+        "Wilson Nguyen",
+        "Dan Boneh",
+        "Srinath Setty"
+      ],
+      "year": 2023,
+      "venue": "Advances in Financial Technologies (AFT 2023), LIPIcs 282",
+      "publisher": "Schloss Dagstuhl – Leibniz Center for Informatics",
+      "pages": "18:1-18:22",
+      "catalogId": "CL487",
+      "citation": "W. Nguyen, D. Boneh, S. Setty. Revisiting the Nova Proof System on a Cycle of Curves. Advances in Financial Technologies (AFT 2023), LIPIcs 282, pp. 18:1–18:22, Schloss Dagstuhl, 2023.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.4230/LIPIcs.AFT.2023.18",
+      "catalogIdentityStatus": "Title, year and first author matched the Master Catalog row, which holds the ePrint version (2023/969, no DOI); the published AFT 2023 DOI is cited instead. The note was checked against the OpenAlex abstract."
     }
   ]
 }

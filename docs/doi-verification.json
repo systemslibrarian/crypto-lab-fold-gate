@@ -111,6 +111,22 @@
       "checkedUtc": "2026-12-23",
       "metadataSource": "https://api.openalex.org/works/doi:10.4230/LIPIcs.AFT.2023.18",
       "catalogIdentityStatus": "Title, year and first author matched the Master Catalog row, which holds the ePrint version (2023/969, no DOI); the published AFT 2023 DOI is cited instead. The note was checked against the OpenAlex abstract."
+    },
+    {
+      "doi": "10.1007/978-3-540-78524-8_1",
+      "title": "Incrementally Verifiable Computation or Proofs of Knowledge Imply Time/Space Efficiency",
+      "authors": [
+        "Paul Valiant"
+      ],
+      "year": 2008,
+      "venue": "Theory of Cryptography – TCC 2008",
+      "publisher": "Springer",
+      "pages": "1-18",
+      "catalogId": "CL16819",
+      "citation": "P. Valiant. Incrementally Verifiable Computation or Proofs of Knowledge Imply Time/Space Efficiency. Theory of Cryptography – TCC 2008, pp. 1–18, Springer, 2008.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-540-78524-8_1",
+      "catalogIdentityStatus": "DOI, title, year and first author matched the Master Catalog row. Moved here from the hand-written source lists of the page and README, which also recorded that the earlier DOI 10.1007/978-3-540-92600-6_1 was wrong and was corrected to this one. OpenAlex has no abstract for this paper, so the note claims no more than the title and the lab's own text on IVC."
     }
   ]
 }

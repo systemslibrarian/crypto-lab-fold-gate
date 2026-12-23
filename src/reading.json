@@ -5,7 +5,15 @@
     "doi": "10.1007/978-3-031-15985-5_13",
     "catalogId": "CL295",
     "checkedUtc": "2026-12-23",
-    "note": "Introduces Nova, a recursive proof system built from a folding scheme for relaxed R1CS over a single group; Exhibits 1 to 4 implement its non-interactive folding step, with the cross term T and the error vector E, and leave out the recursive circuit and the final compressing proof."
+    "note": "Introduces Nova, a recursive proof system built from a folding scheme for relaxed R1CS over a single group; the Fold walkthrough, Verifier lane and Keep folding exhibits run its non-interactive folding step, with the cross term T and the error vector E, and the lab leaves out the recursive circuit and the final compressing proof."
+  },
+  {
+    "label": "Incrementally verifiable computation",
+    "citation": "P. Valiant. Incrementally Verifiable Computation or Proofs of Knowledge Imply Time/Space Efficiency. Theory of Cryptography – TCC 2008, pp. 1–18, Springer, 2008.",
+    "doi": "10.1007/978-3-540-78524-8_1",
+    "catalogId": "CL16819",
+    "checkedUtc": "2026-12-23",
+    "note": "Studies incrementally verifiable computation (IVC), the property that folding schemes are a foundation for; this lab stops short of it, because it builds no recursive verifier circuit and its verifier performs every fold itself."
   },
   {
     "label": "Pedersen commitment paper",
@@ -21,7 +29,7 @@
     "doi": "10.1109/sp46215.2023.10179408",
     "catalogId": "EP2023-0691",
     "checkedUtc": "2026-12-23",
-    "note": "Finds 30 implementations, across 12 modern proof systems, that apply the Fiat-Shamir transformation in its weak form, and gives knowledge-soundness attacks on Bulletproofs, Plonk, Spartan and Wesolowski’s VDF; Exhibit 5 (Break it yourself) and the Challenge show a related mistake, a verifier that fixes r before Com(T) is in the transcript and so accepts a fold of a false step, while the lab’s own transcript hashes both instances and Com(T) before deriving r."
+    "note": "Finds 30 implementations, across 12 modern proof systems, that apply the Fiat-Shamir transformation in its weak form, and gives knowledge-soundness attacks on Bulletproofs, Plonk, Spartan and Wesolowski’s VDF; the Break it yourself exhibit and the Challenge show a related mistake, a verifier that fixes r before Com(T) is in the transcript and so accepts a fold of a false step, while the lab’s own transcript hashes both instances and Com(T) before deriving r."
   },
   {
     "label": "Soundness break in Nova’s curve-cycle implementation",

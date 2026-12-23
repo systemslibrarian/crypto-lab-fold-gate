@@ -377,8 +377,6 @@ function template(): string {
         </div>
       </section>
 
-      <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
-
       <section class="scope" aria-labelledby="scope-title">
         <div>
           <p class="section-kicker">HONEST SCOPE</p>
@@ -404,16 +402,7 @@ function template(): string {
         <p class="teaching-warning"><strong>Not production crypto.</strong> This is an inspectable teaching implementation, not an audited prover, recursive proof, or deployment library.</p>
       </section>
 
-      <section class="references" aria-labelledby="references-title">
-        <p class="section-kicker">PRIMARY SOURCES</p>
-        <h2 id="references-title">Read the construction</h2>
-        <div class="reference-links">
-          <a href="https://eprint.iacr.org/2021/370">Kothapalli, Setty, Tzialla · Nova · CRYPTO 2022</a>
-          <a href="https://www.rfc-editor.org/rfc/rfc9380">RFC 9380 · Hashing to Elliptic Curves</a>
-          <a href="https://doi.org/10.1007/3-540-46766-1_9">Pedersen · Verifiable Secret Sharing · CRYPTO 1991</a>
-          <a href="https://doi.org/10.1007/978-3-540-78524-8_1">Valiant · Incrementally Verifiable Computation · TCC 2008</a>
-        </div>
-      </section>
+      <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
   `
 }
 

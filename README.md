@@ -93,7 +93,7 @@ npm run preview
 ## Build & Verify
 
 ```bash
-npm test               # 12 Python kit tests, then 28 unit/property tests
+npm test               # 19 Python kit tests, then 28 unit/property tests
 npm run test:coverage  # V8 statement/branch/function/line coverage
 npm run build          # strict TypeScript + Vite production build
 npm run test:a11y      # 33 Playwright tests: 31 production-browser verdict, claims,

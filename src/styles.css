@@ -197,6 +197,11 @@ select:where(:not(#challenge *)) { width: 100%; min-height: 42px; appearance: no
 .attack-broken .attack-index { color: var(--bad); }
 .attack-result { min-height: 80px; margin-top: 1rem; padding: 1rem; border-left: 3px solid var(--border-strong); background-color: var(--surface-soft); }
 .attack-result p { margin: .5rem 0 0; color: var(--text-dim); }
+.transcript-map { margin: 1rem 0 0; color: var(--text-dim); font-size: .88rem; line-height: 1.55; }
+.transcript-map p { margin: 0; }
+.transcript-fields { display: flex; flex-wrap: wrap; gap: .5rem; margin: .6rem 0; padding: 0; list-style: none; }
+.transcript-fields li { padding: .35rem .6rem; border: 1px solid var(--border); border-radius: 4px; color: var(--text); }
+.transcript-fields .transcript-last { border-color: var(--accent); }
 
 .disclosures { border-top: 1px solid var(--border); }
 details:where(:not(#challenge *)) { border-bottom: 1px solid var(--border); }

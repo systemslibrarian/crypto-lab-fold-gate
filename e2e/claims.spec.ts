@@ -159,6 +159,11 @@ test('the final opening reproduces the accumulated commitments', async ({ page }
 })
 
 test('each attack path names the real cause and the broken mode forges', async ({ page }) => {
+  // The figure under the attacks lists what deriveChallenge hashes, in order (nifs.test.ts checks the code).
+  await expect(page.locator('#attack-result + .transcript-map .transcript-fields li')).toHaveText([
+    'u₁, u₂', 'x₁, x₂', 'Com(E₁), Com(E₂)', 'Com(W₁), Com(W₂)', 'Com(T)',
+  ])
+
   await page.getByRole('button', { name: 'Tamper W′' }).click()
   await expect(page.locator('#attack-result')).toContainText('the relaxed constraints and the witness commitment disagree')
 

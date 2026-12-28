@@ -30,7 +30,22 @@ describe('Nova-style NIFS', () => {
     const left = publicInstance(step(2n))
     const right = publicInstance(step(5n))
     const commitmentT = commit([4n, 9n])
-    expect(deriveChallenge(left, right, commitmentT)).not.toBe(deriveChallenge(right, left, commitmentT))
+    const challenge = deriveChallenge(left, right, commitmentT)
+    expect(challenge).not.toBe(deriveChallenge(right, left, commitmentT))
+    // The page lists nine hashed values under the attacks. Changing any one of them changes r.
+    const other = commit([1n, 2n])
+    const change = (instance: typeof left) => [
+      { ...instance, u: instance.u + 1n },
+      { ...instance, x: [instance.x[0], instance.x[1] + 1n] },
+      { ...instance, commitmentE: other },
+      { ...instance, commitmentW: other },
+    ]
+    const changed = [
+      ...change(left).map((instance) => deriveChallenge(instance, right, commitmentT)),
+      ...change(right).map((instance) => deriveChallenge(left, instance, commitmentT)),
+      deriveChallenge(left, right, other),
+    ]
+    expect(new Set([challenge, ...changed]).size).toBe(10)
   })
 
   it('keeps private witness and error vectors outside verifier inputs', () => {

@@ -333,6 +333,17 @@ function template(): string {
         <div id="attack-result" class="attack-result" role="status" aria-live="polite">
           <p>Run an attack to see which invariant answers it.</p>
         </div>
+        <figure class="transcript-map">
+          <figcaption>In the correct protocol, the prover commits to T first. Then r is computed with SHA-512 from these values, in this order:</figcaption>
+          <ol class="transcript-fields" role="list" aria-label="Values hashed to get r, in order">
+            <li>u₁, u₂</li>
+            <li>x₁, x₂</li>
+            <li>Com(E₁), Com(E₂)</li>
+            <li>Com(W₁), Com(W₂)</li>
+            <li class="transcript-last">Com(T)</li>
+          </ol>
+          <p>So changing Com(T) changes r. In attack C, r is already known before Com(T) exists, so Com(T) cannot be part of the hash. The prover can then solve for a T that fits r.</p>
+        </figure>
       </section>
 
       <section id="exhibit-5" class="internals" aria-labelledby="internals-title">
